@@ -872,17 +872,14 @@ main{padding:30px clamp(16px,3.5vw,44px) 110px;max-width:1240px;width:100%;margi
   <nav class="bottom-nav" id="demo-bottom-nav"></nav>
 </div>
 
-<!-- POP-UP DE COMPRA DA DEMONSTRAÇÃO -->
+<!-- POP-UP DE AVISO DA DEMONSTRAÇÃO (só o aviso + botão OK que fecha) -->
 <div class="demo-popup" id="demo-popup" role="dialog" aria-modal="true" aria-labelledby="demoPopupTitle">
   <div class="demo-popup-card">
-    <button class="dp-close" aria-label="Fechar" onclick="closeDemoPopup()"><svg width="18" height="18"><use href="#i-x"/></svg></button>
     <div class="dp-ic"><svg width="30" height="30"><use href="#i-leaf"/></svg></div>
     <span class="dp-badge">Demonstração</span>
     <h3 id="demoPopupTitle">Quer conhecer<br>o aplicativo inteiro?</h3>
-    <p><b>Compre para liberar todas as funções</b> e conhecer o aplicativo por completo: as <b>82 receitas</b>, o cardápio do sábado, a lista de compras automática, os favoritos e o modo cozinha — sem limites.</p>
-    <a class="btn btn-gold btn-block" id="demo-buy" href="https://oferta.turboapps.online/#oferta" target="_top" rel="noopener" style="font-size:16.5px;padding:15px 24px">Quero liberar o acesso completo →</a>
-    <button class="dp-back" onclick="closeDemoPopup()">Continuar na tela inicial</button>
-    <button class="dp-enter" onclick="exitDemo()">Já comprei — entrar no aplicativo</button>
+    <p><b>Para liberar todas as funções, é preciso comprar o aplicativo.</b> Na versão completa você conhece o aplicativo por inteiro: as <b>82 receitas</b>, o cardápio do sábado, a lista de compras automática, os favoritos e o modo cozinha — sem limites.</p>
+    <button class="btn btn-gold btn-block" type="button" onclick="closeDemoPopup()" style="font-size:16.5px;padding:15px 24px">OK</button>
   </div>
 </div>
 
@@ -2026,7 +2023,9 @@ fillQuestions();
    aplicativo inteiro. As 6 telas de amostra abaixo navegam de verdade;
    qualquer outra função (abrir receita, buscar, favoritar, montar,
    baixar…) não executa: abre direto o pop-up de compra. */
-var DEMO_BUY_URL="https://oferta.turboapps.online/#oferta"; /* Botão-âncora: leva à seção FINAL da página do Turbo Apps (seção #oferta), onde a visitante vê todos os entregáveis do pack e clica em comprar — só lá ela vai ao checkout (Kiwify). Nunca direto para o checkout. */
+/* O pop-up da demonstração é SÓ um aviso: diz que é preciso comprar o
+   aplicativo para liberar as funções e tem um único botão, OK, que apenas
+   fecha o pop-up. Sem link, sem botão de compra e sem opção de entrar. */
 var DEMO_LIMIT=3;
 /* Telas de amostra que NAVEGAM na demonstração. Os menus existem todos;
    só estas telas abrem — o restante chama demoLocked() (pop-up de compra). */
@@ -2131,7 +2130,6 @@ function demoLocked(){
 }
 function showDemoPopup(){
   demoDone=true;
-  $("demo-buy").href=DEMO_BUY_URL;
   $("demo-popup").classList.add("on");
   document.body.style.overflow="hidden";
 }
